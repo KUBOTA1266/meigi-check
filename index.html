@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kiểm tra tên bị mạo danh</title>
-<meta name="claude:search" content="A bilingual Vietnamese and Japanese step-by-step phone app that helps Vietnamese people living abroad check whether their ID was used to register a company in Vietnam, check tax debt and exit bans, and what to do if found. Big buttons link to official Vietnamese government sites. Works without VNeID from abroad, with a message to ask family in Vietnam. Includes a prevention checklist, a copy-label generator and a complaint letter template, with a small "by nong" and RigVant credit in the footer.">
+<meta name="claude:search" content="A bilingual Vietnamese and Japanese step-by-step phone app that helps Vietnamese people living abroad check whether their ID was used to register a company in Vietnam, check tax debt and exit bans, and what to do if found. Big buttons link to official Vietnamese government sites. Works without VNeID from abroad, lists every official online check reachable from Japan and help desks in Japan, with a message to ask family in Vietnam. Includes a prevention checklist, a copy-label generator and a complaint letter template, with a small "by nong" and RigVant credit in the footer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
@@ -33,6 +33,7 @@ h3{font-size:20px;margin:24px 0 8px}
 .pri{background:var(--red);color:#fff}
 .sec{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
 .ext::after{content:"↗";font-weight:400}
+#online .ext::after,#jp-help .ext::after{content:none}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .two .big{margin:0}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -116,6 +117,21 @@ small{font-size:14px;color:var(--mut)}
   <div class="warn"><span lang="vi">Cẩn thận lừa đảo: người lạ trên mạng nói “trả tiền là xoá tên / gỡ cấm xuất cảnh” thường là lừa đảo. Chỉ dùng trang .gov.vn và ứng dụng chính thức.</span><span lang="ja">詐欺に注意:SNSで「お金を払えば名義を消せる・出国禁止を解除できる」という人は詐欺の可能性が高いです。.gov.vn の公式サイトと公式アプリだけを使ってください。</span></div>
 </section>
 
+<!-- JAPAN -->
+<section id="japan">
+  <button class="back" data-go="home">← <span lang="vi">Trang đầu</span><span lang="ja">トップ</span></button>
+  <h2><span lang="vi">Ở Nhật làm được gì?</span><span lang="ja">日本にいながらできること</span></h2>
+  <div class="okb"><span lang="vi">Tất cả 4 trang dưới đây là trang chính thức của nhà nước Việt Nam. <b>Không cần VNeID, không cần số điện thoại Việt Nam.</b> Chỉ cần số CCCD, CMND cũ hoặc hộ chiếu.</span><span lang="ja">下の4つはすべてベトナム政府の公式サイトです。<b>VNeIDもベトナムの電話番号もいりません。</b>CCCD・旧CMND・パスポートの番号だけで調べられます。</span></div>
+  <h3><span lang="vi">Kiểm tra trên mạng (làm ngay bằng điện thoại)</span><span lang="ja">ネットで調べる(スマホですぐできる)</span></h3>
+  <div id="online"></div>
+  <p><small><span lang="vi">Mỗi trang: tìm lần lượt bằng số CCCD, số CMND cũ và số hộ chiếu. Có mã xác nhận (captcha) thì gõ đúng chữ hoa, chữ thường. Nếu trang không mở được, thử lại lúc khác hoặc nhờ người nhà ở Việt Nam (xem Bước 1).</span><span lang="ja">どのページも、CCCD・旧CMND・パスポートの番号で1つずつ調べます。確認コード(captcha)は大文字・小文字をそのまま入力。開かないときは時間をおいて再度、またはベトナムの家族に頼みます(ステップ1参照)。</span></small></p>
+  <p><small><span lang="vi">VNeID và eTax Mobile thường không dùng được ở nước ngoài. Không cần cố dùng.</span><span lang="ja">VNeIDとeTax Mobileは海外では使えないことが多いので、使わなくて大丈夫です。</span></small></p>
+  <h3><span lang="vi">Nơi hỏi và nhờ giúp ở Nhật</span><span lang="ja">日本で相談・手続きできるところ</span></h3>
+  <div id="jp-help"></div>
+  <div class="note"><span lang="vi">Cơ quan Nhật không sửa được hồ sơ ở Việt Nam, nhưng có thể nghe bạn bằng tiếng Việt và chỉ nơi cần liên hệ. Việc xóa tên phải làm với cơ quan Việt Nam (xem phần “Nếu phát hiện có vấn đề”).</span><span lang="ja">日本の窓口はベトナムの登録を直すことはできませんが、ベトナム語で話を聞いて相談先を教えてくれます。名義を消す手続きはベトナムの役所で行います(「見つかったときにやること」参照)。</span></div>
+  <a class="big go" href="#company"><span lang="vi">Bắt đầu kiểm tra từng bước</span><span lang="ja">順番にチェックを始める</span></a>
+</section>
+
 <!-- 1 COMPANY -->
 <section id="company">
   <button class="back" data-go="home">← <span lang="vi">Trang đầu</span><span lang="ja">トップ</span></button>
@@ -145,6 +161,8 @@ small{font-size:14px;color:var(--mut)}
   <p><span lang="vi">Không cần ứng dụng. Nhập số CCCD, CMND cũ <b>và</b> số hộ chiếu (mỗi số tìm một lần) ở cả 2 trang dưới đây.</span><span lang="ja">アプリは不要です。下の2つのページで、CCCD・旧CMND・パスポートの番号を<b>1つずつ全部</b>入れて調べます。</span></p>
   <a class="big pri ext" href="https://gdt.gov.vn/wps/portal/Home/nt/xc" target="_blank" rel="noopener"><span lang="vi">Đang bị tạm hoãn xuất cảnh?</span><span lang="ja">いま出国禁止になっている?</span></a>
   <a class="big pri ext" href="https://gdt.gov.vn/wps/portal/Home/nt/se" target="_blank" rel="noopener"><span lang="vi">Sắp bị tạm hoãn xuất cảnh?</span><span lang="ja">これから出国禁止になる予定?</span></a>
+  <a class="big sec ext" href="https://tracuunnt.gdt.gov.vn/tcnnt/mstcn.jsp" target="_blank" rel="noopener"><span lang="vi">Mã số thuế cá nhân của mình</span><span lang="ja">自分の個人税コード</span></a>
+  <p><small><span lang="vi">Nhập số CCCD để xem mã số thuế đứng tên bạn. Nếu có mã số thuế hoặc hộ kinh doanh mà bạn chưa từng đăng ký, đó là dấu hiệu bị dùng tên.</span><span lang="ja">CCCD番号を入れると、自分の名義の税コードが出ます。登録した覚えのない税コードや個人事業があれば、名義を使われているサインです。</span></small></p>
   <div class="okb"><span lang="vi"><b>Không cần VNeID.</b> Hai trang trên dùng được từ nước ngoài, chỉ cần số hộ chiếu hoặc CMND/CCCD (Cục Thuế hướng dẫn 10/12/2026).</span><span lang="ja"><b>VNeIDは不要です。</b>上の2つのページは海外から使えて、パスポートかCMND/CCCDの番号だけで調べられます(税務総局の案内、2026年12月10日)。</span></div>
   <p><span lang="vi">Nếu có thông báo: trên đó ghi <b>tên cơ quan thuế, cán bộ phụ trách, số điện thoại và email</b>. Chụp màn hình lại. Bạn có thể liên hệ từ Nhật qua email.</span><span lang="ja">通知が出たら、そこに<b>担当の税務署・担当者・電話番号・メール</b>が書いてあります。スクショしてください。日本からメールで連絡できます。</span></p>
   <p><small><span lang="vi">VNeID và eTax Mobile thường không dùng được khi ở nước ngoài. Không cần cố dùng.</span><span lang="ja">VNeIDとeTax Mobileは海外では使えないことが多いです。無理に使わなくて大丈夫です。</span></small></p>
@@ -256,11 +274,24 @@ const L={
  ]
 };
 const menu=[
+ ["japan","JP","Ở Nhật làm được gì? (kiểm tra online)","日本からできること(ネットで確認)","4 trang chính thức, nơi hỏi ở Nhật","公式サイト4つと日本の相談先"],
  ["company","1","Kiểm tra công ty lạ","知らない会社がないか調べる","Khoảng 3 phút","約3分"],
  ["tax","2","Kiểm tra nợ thuế, cấm xuất cảnh","税金の滞納・出国禁止を調べる","Khoảng 5 phút","約5分"],
  ["found","!","Nếu phát hiện có vấn đề","見つかったときにやること","Bằng chứng, đơn, nơi nộp","証拠・申立書・届け先"],
  ["protect","✓","Phòng tránh","予防する","Danh sách việc cần làm","やることリスト"]
 ];
+const ON=[
+ ["https://dangkykinhdoanh.gov.vn/","Có công ty nào đứng tên mình không?","自分の名前の会社がないか","Cổng đăng ký doanh nghiệp quốc gia. Ô tìm kiếm góc trên bên phải.","国家企業登録ポータル。右上の検索欄に番号を入れる。"],
+ ["https://tracuunnt.gdt.gov.vn/tcnnt/mstcn.jsp","Mã số thuế đứng tên mình","自分名義の税コード","Cục Thuế. Thấy mã số thuế hoặc hộ kinh doanh lạ là dấu hiệu bị dùng tên.","税務総局。覚えのない税コードや個人事業が出たら要注意。"],
+ ["https://gdt.gov.vn/wps/portal/Home/nt/xc","Đang bị cấm xuất cảnh?","いま出国禁止になっている?","Cục Thuế. Tìm được bằng số hộ chiếu.","税務総局。パスポート番号でも調べられる。"],
+ ["https://gdt.gov.vn/wps/portal/Home/nt/se","Sắp bị cấm xuất cảnh?","これから出国禁止になる予定?","Cục Thuế. Có thông báo trước khoảng 30 ngày.","税務総局。約30日前から予告が出る。"]
+];
+const JP=[
+ ["https://vnembassy-jp.org/","Đại sứ quán Việt Nam (Tokyo), Tổng lãnh sự quán (Osaka, Fukuoka)","在日ベトナム大使館(東京)・総領事館(大阪・福岡)","Chứng thực giấy ủy quyền cho người nhà; xin xác nhận bạn đang ở nước ngoài. Đặt lịch trên trang chính thức.","家族に頼むための委任状の認証、海外にいることの確認書類。予約は公式サイトで。"],
+ ["https://www.houterasu.or.jp/","Pháp Terasu (Houterasu) – tư vấn đa ngôn ngữ, có tiếng Việt","法テラス 多言語情報提供サービス(ベトナム語あり)","Điện thoại 0570-078377, ngày thường. Chỉ nơi tư vấn pháp luật, luật sư.","電話 0570-078377(平日)。法律の相談先や弁護士を案内。"],
+ ["https://www.moj.go.jp/isa/consultation/center/?hl=vi","Trung tâm thông tin cư trú người nước ngoài (FRESC)","外国人在留総合インフォメーションセンター","Điện thoại 0570-011000. Hỏi về cư trú, việc làm; có hỗ trợ nhiều ngôn ngữ.","電話 0570-011000。在留や生活の相談、多言語対応。"]
+];
+const card=(a,c)=>`<a class="big ${c} ext" href="${a[0]}" target="_blank" rel="noopener noreferrer" style="flex-direction:column;align-items:flex-start;text-align:start;gap:2px">${bi(a[1],a[2])}<small style="font-weight:400;color:inherit;opacity:.85">${bi(a[3],a[4])}</small></a>`;
 let S={};try{S=JSON.parse(localStorage.getItem("mc")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("mc",JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -368,6 +399,8 @@ document.getElementById("w-for").oninput=wmark;document.getElementById("w-to").o
 document.getElementById("copy-w").onclick=e=>copy(document.getElementById("w-out").textContent,e.currentTarget);
 document.getElementById("copy-letter").onclick=e=>copy(document.getElementById("letter").value,e.currentTarget);
 window.addEventListener("hashchange",show);
+document.getElementById("online").innerHTML=ON.map(a=>card(a,"pri")).join("");
+document.getElementById("jp-help").innerHTML=JP.map(a=>card(a,"sec")).join("");
 setLang(S.lang==="ja"?"ja":"vi");renderLists();nextDate();wmark();show();
 }
 </script>
