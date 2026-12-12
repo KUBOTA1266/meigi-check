@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kiểm tra tên bị mạo danh</title>
+<meta name="claude:search" content="A bilingual Vietnamese and Japanese step-by-step phone app that helps Vietnamese people living abroad check whether their ID was used to register a company in Vietnam, check tax debt and exit bans, and what to do if found. Big buttons link to official Vietnamese government sites. Works without VNeID from abroad, with a message to ask family in Vietnam. Includes a prevention checklist, a copy-label generator and a complaint letter template, with a small RigVant credit in the footer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b0c);--ink:light-dark(#1d1415,#f7eeee);--soft:light-dark(#fbf1ef,#2a1517);--line:light-dark(#ecd6d3,#4a2a2d);--red:#b0161f;--red2:light-dark(#b0161f,#ff6b6b);--gold:#ffc83d;--ok:light-dark(#0b7a3b,#5ad58c);--mut:light-dark(#6d5a5b,#c9b3b4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Be Vietnam Pro","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+body.ja{font-family:"Noto Sans JP","Be Vietnam Pro",system-ui,sans-serif}
+body.vi [lang=ja],body.ja [lang=vi]{display:none!important}
+header{background:var(--red);color:#fff;padding:14px max(16px,4vw);display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header b{font-size:18px;flex:1;cursor:pointer}
+.lang{display:flex;background:#ffffff22;border-radius:99px;padding:3px}
+.lang button{border:0;background:none;color:#fff;font:inherit;font-weight:600;padding:8px 14px;border-radius:99px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:#3a0a0d}
+main{max-width:720px;margin:0 auto;padding:0 max(16px,4vw) 64px}
+.hero{background:var(--red);color:#fff;margin:0 calc(-1*max(16px,4vw));padding:20px max(16px,4vw) 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:16px;align-items:center}
+.hero h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:0 0 10px;font-weight:800}
+.hero p{margin:0 0 18px;opacity:.95}
+.hero svg{width:100%;height:auto}
+@media(max-width:520px){.hero{grid-template-columns:1fr}.hero svg{max-width:260px;justify-self:center;order:-1}}
+h2{font-size:clamp(26px,5.5vw,34px);line-height:1.12;margin:26px 0 8px}
+h3{font-size:20px;margin:24px 0 8px}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:14px 20px;border:0;border-radius:16px;font:inherit;font-size:19px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center;margin:10px 0}
+.go{background:var(--gold);color:#3a0a0d}
+.pri{background:var(--red);color:#fff}
+.sec{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
+.ext::after{content:"↗";font-weight:400}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two .big{margin:0}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.menu{display:grid;gap:12px;margin-top:22px}
+.menu a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--soft);border:2px solid var(--line);color:var(--ink);text-decoration:none}
+.menu a i{font-style:normal;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800}
+.menu a.done i{background:var(--ok)}
+.menu b{display:block;font-size:19px}
+.menu span{color:var(--mut);font-size:15px}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;margin:16px 0}
+.step i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800}
+.step p{margin:6px 0}
+.note{background:var(--soft);border-left:6px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+.warn{background:light-dark(#fff0f0,#3a1416);border-left:6px solid var(--red2);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+.okb{background:light-dark(#ecfbf2,#10291b);border-left:6px solid var(--ok);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+.q{font-size:21px;font-weight:800;margin:28px 0 6px}
+.chk{list-style:none;padding:0;margin:8px 0}
+.chk li{margin:8px 0}
+.chk label{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:12px;border-radius:12px;background:var(--soft);cursor:pointer;min-height:48px}
+.chk input{width:26px;height:26px;margin:0;accent-color:var(--red)}
+.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.bar div{height:100%;background:var(--ok);width:0;transition:width .3s}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:240px;font-size:15px;line-height:1.5}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+.out{background:var(--soft);border:2px dashed var(--red2);border-radius:12px;padding:14px;font-weight:800;font-size:18px;margin:12px 0;overflow-wrap:anywhere}
+.date{font-size:clamp(30px,8vw,44px);font-weight:800;color:var(--red2);line-height:1.1}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;color:var(--red2);font:inherit;font-weight:600;padding:8px 0;cursor:pointer;margin-top:10px}
+.src{font-size:14px;color:var(--mut);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.src a{color:inherit}
+section{display:none}section.on{display:block}
+small{font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="vi">
+<header>
+  <b id="home-btn"><span lang="vi">Kiểm tra tên bị mạo danh</span><span lang="ja">名義悪用チェック</span></b>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="l-vi" aria-pressed="true">Tiếng Việt</button>
+    <button id="l-ja" aria-pressed="false">日本語</button>
+  </div>
+</header>
+<main>
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div>
+      <h1><span lang="vi">Tên bạn có đang đứng tên một công ty lạ?</span><span lang="ja">あなたの名前、知らない会社に使われていませんか?</span></h1>
+      <p><span lang="vi">Có người dùng CCCD của người đang ở nước ngoài để lập công ty “ma”. Công ty nợ thuế, khi về Tết bạn có thể bị <b>tạm hoãn xuất cảnh</b>. Kiểm tra mất khoảng 10 phút.</span><span lang="ja">海外で働く人の身分証で、ベトナムに「幽霊会社」が作られる被害が増えています。会社が税金を払わないと、テトで帰国したときに<b>出国禁止</b>になることがあります。確認は10分ほどです。</span></p>
+      <a class="big go" href="#company"><span lang="vi">Bắt đầu kiểm tra</span><span lang="ja">チェックを始める</span></a>
+    </div>
+    <svg viewBox="0 0 260 200" aria-hidden="true">
+      <ellipse cx="130" cy="186" rx="108" ry="9" fill="#00000033"/>
+      <rect x="18" y="38" width="196" height="126" rx="14" fill="#fff"/>
+      <rect x="18" y="38" width="196" height="30" rx="14" fill="#ffc83d"/>
+      <rect x="18" y="56" width="196" height="12" fill="#ffc83d"/>
+      <circle cx="40" cy="53" r="8" fill="#b0161f"/>
+      <rect x="56" y="48" width="90" height="9" rx="4" fill="#7a0d13"/>
+      <rect x="34" y="82" width="54" height="66" rx="8" fill="#f1dedc"/>
+      <circle cx="61" cy="106" r="13" fill="#c9a6a2"/>
+      <path d="M40 146c3-16 14-22 21-22s18 6 21 22z" fill="#c9a6a2"/>
+      <rect x="100" y="86" width="96" height="9" rx="4" fill="#d9c2bf"/>
+      <rect x="100" y="104" width="76" height="9" rx="4" fill="#d9c2bf"/>
+      <rect x="100" y="122" width="88" height="9" rx="4" fill="#d9c2bf"/>
+      <rect x="100" y="140" width="50" height="9" rx="4" fill="#d9c2bf"/>
+      <circle cx="186" cy="118" r="42" fill="#ffffff55" stroke="#3a0a0d" stroke-width="10"/>
+      <path d="M170 104a22 22 0 0 1 22-6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="212" y="148" width="16" height="46" rx="8" fill="#3a0a0d" transform="rotate(-42 220 171)"/>
+      <circle cx="186" cy="118" r="17" fill="#b0161f"/>
+      <text x="186" y="126" font-size="24" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">?</text>
+    </svg>
+  </div>
+
+  <div class="menu" id="menu"></div>
+
+  <div class="note"><span lang="vi">Ứng dụng này <b>không hỏi</b> số CCCD hay mật khẩu của bạn. Bạn tự nhập số vào trang web chính thức của nhà nước. <b>Không cần VNeID, không cần số điện thoại Việt Nam.</b></span><span lang="ja">このアプリは身分証番号やパスワードを<b>聞きません</b>。番号は国の公式サイトに自分で入力します。<b>VNeIDもベトナムの電話番号もいりません。</b></span></div>
+  <div class="okb"><span lang="vi"><b>An toàn:</b> ứng dụng không gửi dữ liệu đi đâu, không có máy chủ, không quét hay tải ảnh giấy tờ. Chỉ lưu dấu tích ✓ và ngôn ngữ trên điện thoại của bạn.</span><span lang="ja"><b>安全設計:</b>このアプリはデータをどこにも送りません。サーバーなし、身分証の読み取りやアップロードもなし。スマホに残るのはチェック✓と言語設定だけです。</span></div>
+  <div class="warn"><span lang="vi">Cẩn thận lừa đảo: người lạ trên mạng nói “trả tiền là xoá tên / gỡ cấm xuất cảnh” thường là lừa đảo. Chỉ dùng trang .gov.vn và ứng dụng chính thức.</span><span lang="ja">詐欺に注意:SNSで「お金を払えば名義を消せる・出国禁止を解除できる」という人は詐欺の可能性が高いです。.gov.vn の公式サイトと公式アプリだけを使ってください。</span></div>
+</section>
+
+<!-- 1 COMPANY -->
+<section id="company">
+  <button class="back" data-go="home">← <span lang="vi">Trang đầu</span><span lang="ja">トップ</span></button>
+  <h2><span lang="vi">Bước 1. Bạn có đang là giám đốc của công ty lạ?</span><span lang="ja">ステップ1. 知らない会社の代表者にされていない?</span></h2>
+  <p><span lang="vi">Chuẩn bị: số CCCD (12 số) và số CMND cũ (9 số) nếu có.</span><span lang="ja">用意するもの:CCCD番号(12桁)、あれば旧CMND番号(9桁)。</span></p>
+  <div class="step"><i>1</i><div><p><span lang="vi">Mở trang Cổng thông tin quốc gia về đăng ký doanh nghiệp.</span><span lang="ja">国の企業登録サイトを開きます。</span></p>
+    <a class="big pri ext" href="https://dangkykinhdoanh.gov.vn/" target="_blank" rel="noopener">dangkykinhdoanh.gov.vn</a></div></div>
+  <div class="step"><i>2</i><div><p><span lang="vi">Ở ô tìm kiếm (góc trên bên phải), nhập <b>số CCCD</b> rồi tìm. Sau đó tìm thêm bằng <b>số CMND cũ</b>.</span><span lang="ja">右上の検索欄に<b>CCCD番号</b>を入れて検索。次に<b>旧CMND番号</b>でも検索します。</span></p>
+    <p><small><span lang="vi">Tìm bằng tên cũng được nhưng sẽ ra nhiều người trùng tên.</span><span lang="ja">名前でも検索できますが、同姓同名がたくさん出ます。</span></small></p></div></div>
+  <div class="step"><i>3</i><div><p><span lang="vi">Nếu thấy công ty lạ: <b>chụp màn hình</b> tên công ty, mã số thuế, địa chỉ, ngày thành lập.</span><span lang="ja">知らない会社が出たら、会社名・税コード・住所・設立日を<b>スクショ</b>します。</span></p>
+    <p class="warn" style="margin:6px 0"><span lang="vi">Đừng tự gọi điện cho công ty đó.</span><span lang="ja">その会社に自分で電話しないでください。</span></p></div></div>
+  <h3><span lang="vi">Trang không mở được từ Nhật?</span><span lang="ja">日本からページが開かない?</span></h3>
+  <p><span lang="vi">Hãy nhờ người nhà ở Việt Nam tìm giúp. Sao chép tin nhắn dưới đây và gửi qua Zalo/Messenger. Số CCCD hãy tự gửi riêng, chỉ cho người nhà bạn tin tưởng.</span><span lang="ja">ベトナムの家族に代わりに調べてもらいましょう。下のメッセージをコピーしてZalo・Messengerで送ります。番号は信頼できる家族にだけ、別に送ってください。</span></p>
+  <textarea id="fam" aria-label="family message" style="min-height:200px"></textarea>
+  <button class="big sec" id="copy-fam"><span lang="vi">Sao chép tin nhắn cho người nhà</span><span lang="ja">家族へのメッセージをコピー</span></button>
+  <p class="q"><span lang="vi">Kết quả thế nào?</span><span lang="ja">結果はどうでしたか?</span></p>
+  <div class="two">
+    <button class="big sec" data-res="company" data-v="no"><span lang="vi">Không có công ty lạ</span><span lang="ja">知らない会社はない</span></button>
+    <button class="big pri" data-res="company" data-v="yes"><span lang="vi">Có công ty lạ</span><span lang="ja">知らない会社があった</span></button>
+  </div>
+</section>
+
+<!-- 2 TAX -->
+<section id="tax">
+  <button class="back" data-go="home">← <span lang="vi">Trang đầu</span><span lang="ja">トップ</span></button>
+  <h2><span lang="vi">Bước 2. Có nợ thuế hay bị cấm xuất cảnh không?</span><span lang="ja">ステップ2. 税金の滞納・出国禁止はない?</span></h2>
+  <p><span lang="vi">Không cần ứng dụng. Nhập số CCCD, CMND cũ <b>và</b> số hộ chiếu (mỗi số tìm một lần) ở cả 2 trang dưới đây.</span><span lang="ja">アプリは不要です。下の2つのページで、CCCD・旧CMND・パスポートの番号を<b>1つずつ全部</b>入れて調べます。</span></p>
+  <a class="big pri ext" href="https://gdt.gov.vn/wps/portal/Home/nt/xc" target="_blank" rel="noopener"><span lang="vi">Đang bị tạm hoãn xuất cảnh?</span><span lang="ja">いま出国禁止になっている?</span></a>
+  <a class="big pri ext" href="https://gdt.gov.vn/wps/portal/Home/nt/se" target="_blank" rel="noopener"><span lang="vi">Sắp bị tạm hoãn xuất cảnh?</span><span lang="ja">これから出国禁止になる予定?</span></a>
+  <div class="okb"><span lang="vi"><b>Không cần VNeID.</b> Hai trang trên dùng được từ nước ngoài, chỉ cần số hộ chiếu hoặc CMND/CCCD (Cục Thuế hướng dẫn 10/12/2026).</span><span lang="ja"><b>VNeIDは不要です。</b>上の2つのページは海外から使えて、パスポートかCMND/CCCDの番号だけで調べられます(税務総局の案内、2026年12月10日)。</span></div>
+  <p><span lang="vi">Nếu có thông báo: trên đó ghi <b>tên cơ quan thuế, cán bộ phụ trách, số điện thoại và email</b>. Chụp màn hình lại. Bạn có thể liên hệ từ Nhật qua email.</span><span lang="ja">通知が出たら、そこに<b>担当の税務署・担当者・電話番号・メール</b>が書いてあります。スクショしてください。日本からメールで連絡できます。</span></p>
+  <p><small><span lang="vi">VNeID và eTax Mobile thường không dùng được khi ở nước ngoài. Không cần cố dùng.</span><span lang="ja">VNeIDとeTax Mobileは海外では使えないことが多いです。無理に使わなくて大丈夫です。</span></small></p>
+  <div class="note"><span lang="vi">Công ty “ma” thường không hoạt động tại địa chỉ đăng ký. Khi đó, và với người Việt ở nước ngoài, <b>nợ ít cũng có thể bị cấm xuất cảnh</b>. Đừng yên tâm vì số tiền nhỏ.</span><span lang="ja">幽霊会社は登録住所で営業していないことが多く、その場合や海外在住者は<b>少額の滞納でも出国禁止になることがあります</b>。金額が小さくても安心しないでください。</span></div>
+  <p class="q"><span lang="vi">Kết quả thế nào?</span><span lang="ja">結果はどうでしたか?</span></p>
+  <button class="big sec" data-res="tax" data-v="no"><span lang="vi">Không có gì</span><span lang="ja">何もなかった</span></button>
+  <button class="big pri" data-res="tax" data-v="yes"><span lang="vi">Có nợ thuế / bị cấm xuất cảnh</span><span lang="ja">滞納・出国禁止があった</span></button>
+</section>
+
+<!-- RESULT CLEAN -->
+<section id="clean">
+  <button class="back" data-go="home">← <span lang="vi">Trang đầu</span><span lang="ja">トップ</span></button>
+  <h2><span lang="vi">Hiện tại không thấy vấn đề</span><span lang="ja">今のところ問題なし</span></h2>
+  <div class="okb"><span lang="vi">Tốt rồi. Nhưng tên có thể bị dùng sau này, nên hãy kiểm tra lại định kỳ.</span><span lang="ja">よかったです。ただし今後使われる可能性はあるので、定期的にもう一度確認しましょう。</span></div>
+  <p><span lang="vi">Lần kiểm tra tiếp theo (3 tháng sau):</span><span lang="ja">次の確認日(3か月後):</span></p>
+  <p class="date" id="next-date"></p>
+  <p><small><span lang="vi">Hãy ghi ngày này vào lịch điện thoại. Trước khi về nước 1 tháng cũng kiểm tra lại.</span><span lang="ja">スマホのカレンダーに入れてください。帰国の1か月前にも必ずもう一度。</span></small></p>
+  <a class="big go" href="#protect"><span lang="vi">Cách phòng tránh</span><span lang="ja">予防のしかたを見る</span></a>
+</section>
+
+<!-- FOUND -->
+<section id="found">
+  <button class="back" data-go="home">← <span lang="vi">Trang đầu</span><span lang="ja">トップ</span></button>
+  <h2><span lang="vi">Phát hiện có vấn đề: làm theo thứ tự này</span><span lang="ja">見つかったら:この順番でやる</span></h2>
+  <div class="warn" id="ban-warn"><span lang="vi"><b>Nếu đang bị cấm xuất cảnh:</b> về Việt Nam lúc này có thể không quay lại Nhật được. Hãy cân nhắc hoãn chuyến về cho đến khi được gỡ.</span><span lang="ja"><b>出国禁止が出ている場合:</b>今ベトナムに帰ると日本に戻れなくなるおそれがあります。解除されるまで帰国を延ばすことも考えてください。</span></div>
+  <div class="okb"><span lang="vi">Bạn không có lỗi. Nếu bạn không đồng ý cho dùng tên, đây là bị mạo danh và có thể xử lý bằng thủ tục.</span><span lang="ja">あなたのせいではありません。名前を使うことに同意していなければ「なりすまし」被害として手続きできます。</span></div>
+  <div class="bar"><div id="f-bar"></div></div><small id="f-cnt"></small>
+  <h3><span lang="vi">A. Thu thập bằng chứng</span><span lang="ja">A. 証拠を集める</span></h3>
+  <ul class="chk" data-list="ev"></ul>
+  <h3><span lang="vi">B. Gửi đơn đến 3 nơi</span><span lang="ja">B. 3か所に申し出る</span></h3>
+  <ul class="chk" data-list="rep"></ul>
+  <p><span lang="vi">Mẫu đơn tham khảo (sửa phần trong ngoặc rồi sao chép):</span><span lang="ja">申立書のひな形(ベトナム語。[ ]の中を書きかえてコピー):</span></p>
+  <textarea id="letter" aria-label="letter"></textarea>
+  <button class="big sec" id="copy-letter"><span lang="vi">Sao chép mẫu đơn</span><span lang="ja">ひな形をコピー</span></button>
+  <small><span lang="vi">Đây là mẫu tham khảo, không phải văn bản pháp lý chính thức. Nên hỏi luật sư hoặc cơ quan nhận đơn.</span><span lang="ja">参考用のひな形です。正式な書式は受付先や弁護士に確認してください。</span></small>
+  <h3><span lang="vi">C. Nếu không tự về được</span><span lang="ja">C. 自分で行けないとき</span></h3>
+  <ul class="chk" data-list="far"></ul>
+  <a class="big sec ext" href="https://vnembassy-jp.org/" target="_blank" rel="noopener"><span lang="vi">Đại sứ quán Việt Nam tại Nhật Bản</span><span lang="ja">在日ベトナム大使館</span></a>
+  <h3><span lang="vi">D. Kiểm tra lại</span><span lang="ja">D. もう一度確認</span></h3>
+  <p><span lang="vi">Sau khi nộp đơn, kiểm tra lại Bước 1 và Bước 2 xem đã được gỡ chưa, nhất là trước khi đặt vé máy bay.</span><span lang="ja">申し出のあと、ステップ1と2で解除されたか確認します。航空券を買う前に必ず。</span></p>
+  <div class="two"><a class="big sec" href="#company"><span lang="vi">Bước 1</span><span lang="ja">ステップ1</span></a><a class="big sec" href="#tax"><span lang="vi">Bước 2</span><span lang="ja">ステップ2</span></a></div>
+  <div class="note"><span lang="vi">Nếu bạn đã <b>cho mượn tên</b> (đồng ý hoặc nhận tiền), bạn có thể không được coi là nạn nhân. Hãy nói thật với luật sư.</span><span lang="ja">もし<b>名前を貸した</b>(頼まれて承諾した・お金をもらった)なら、被害者として扱われないことがあります。弁護士に正直に相談してください。</span></div>
+</section>
+
+<!-- PROTECT -->
+<section id="protect">
+  <button class="back" data-go="home">← <span lang="vi">Trang đầu</span><span lang="ja">トップ</span></button>
+  <h2><span lang="vi">Phòng tránh: khó bị dùng, bị dùng thì biết ngay</span><span lang="ja">予防:使われにくく、使われたらすぐ気づく</span></h2>
+  <div class="note"><span lang="vi">Nói thật: hiện chưa có cách chặn 100%. Nhưng làm những việc dưới đây sẽ giảm rủi ro rất nhiều.</span><span lang="ja">正直に言うと、今は100%防ぐ方法はありません。でも下のことをやれば、危険はかなり減らせます。</span></div>
+  <div class="bar"><div id="p-bar"></div></div><small id="p-cnt"></small>
+  <h3><span lang="vi">Khó bị dùng</span><span lang="ja">使われにくくする</span></h3>
+  <ul class="chk" data-list="hard"></ul>
+  <h3><span lang="vi">Ghi chữ lên bản sao giấy tờ</span><span lang="ja">身分証のコピーに書く文字を作る</span></h3>
+  <p><span lang="vi">Khi phải đưa ảnh/bản sao CCCD, hãy viết chữ này đè lên trước khi đưa.</span><span lang="ja">身分証の写真やコピーを渡すときは、この文字を上から書いてから渡します。</span></p>
+  <label class="f" for="w-for"><span lang="vi">Dùng để làm gì?</span><span lang="ja">何のため?</span></label>
+  <input type="text" id="w-for" placeholder="Thuê nhà / 部屋を借りる">
+  <label class="f" for="w-to"><span lang="vi">Đưa cho ai?</span><span lang="ja">だれに渡す?</span></label>
+  <input type="text" id="w-to" placeholder="Công ty ABC / ABC不動産">
+  <div class="out" id="w-out"></div>
+  <button class="big sec" id="copy-w"><span lang="vi">Sao chép</span><span lang="ja">コピー</span></button>
+  <h3><span lang="vi">Bị dùng thì biết ngay</span><span lang="ja">使われたらすぐ気づく</span></h3>
+  <ul class="chk" data-list="watch"></ul>
+  <p><span lang="vi">Ngày kiểm tra tiếp theo:</span><span lang="ja">次の確認日:</span> <b id="next-date2"></b></p>
+</section>
+
+<p class="src"><span lang="vi">Thông tin cập nhật ngày 12/12/2026. Quy định có thể thay đổi, hãy xác nhận với cơ quan thuế hoặc luật sư. Nguồn:</span><span lang="ja">2026年12月12日時点の情報です。制度は変わることがあるので、税務署や弁護士にも確認してください。出典:</span>
+<a href="https://cafebiz.vn/bong-dung-thanh-giam-doc-ganh-no-thue-ty-dong-bi-cam-xuat-canh-cach-tu-kiem-tra-de-tranh-hoa-vo-don-chi-17625122411020163.chn" target="_blank" rel="noopener">CafeBiz</a>,
+<a href="https://vir.com.vn/vietnam-tax-authority-to-establish-priority-support-channel-for-overseas-vietnamese-166943.html" target="_blank" rel="noopener">VIR</a>,
+<a href="https://en.vneconomy.vn/tax-department-adds-passport-data-to-help-overseas-vietnamese-check-tax-debts.htm" target="_blank" rel="noopener">VnEconomy</a>,
+<a href="https://e.vnexpress.net/news/news/vietnam-to-resolve-tax-problems-for-overseas-vietnamese-returning-for-lunar-new-year-5154806.html" target="_blank" rel="noopener">VnExpress</a>,
+<a href="https://tuoitre.vn/quan-ly-thue-tu-xa-de-duong-ve-que-huong-thong-suot-100261208222259306.htm" target="_blank" rel="noopener">Tuổi Trẻ</a>,
+<a href="https://thanhnien.vn/dung-de-nguoi-dan-bat-ngo-tro-thanh-chu-doanh-nghiep-185261129003315226.htm" target="_blank" rel="noopener">Thanh Niên</a>,
+<a href="https://doanhnghiephoinhap.vn/bi-mao-danh-thanh-lap-doanh-nghiep-khi-dang-o-nuoc-ngoai-nguoi-dan-can-lam-gi-156376.html" target="_blank" rel="noopener">Doanh nghiệp Hội nhập</a></p>
+<p class="src" style="margin-top:12px;border:0;padding:0"><span lang="vi">Trang miễn phí, được làm bởi</span><span lang="ja">無料で提供:</span> <a href="https://rigvant.com/" target="_blank" rel="noopener noreferrer"><b>RigVant</b></a> <span lang="vi">(công cụ cho công trường lắp đặt, vận chuyển hàng nặng tại Nhật)</span><span lang="ja">(重量物の据付・輸送の現場ツール)</span></p>
+</main>
+
+<script>
+{
+const L={
+ ev:[
+  ["Chụp màn hình thông tin công ty và thông báo thuế (thấy rõ ngày)","会社情報と税の通知のスクショ(日付が見えるように)"],
+  ["Bằng chứng bạn đang ở Nhật lúc công ty được lập: dấu xuất nhập cảnh trên hộ chiếu, thẻ cư trú","会社の設立日に日本にいた証拠:パスポートの出入国スタンプ、在留カード"],
+  ["Giấy xác nhận đang làm việc, bảng lương của công ty ở Nhật","日本の会社の在職証明書・給与明細"],
+  ["Ghi lại: đã đưa CCCD (ảnh/bản sao) cho ai, khi nào, để làm gì; có bị mất không","メモ:身分証(写真・コピー)をいつ・誰に・何のために渡したか、なくしたことはあるか"]
+ ],
+ rep:[
+  ["Phòng Đăng ký kinh doanh (Sở Tài chính) nơi công ty đặt trụ sở: đề nghị thu hồi giấy chứng nhận vì hồ sơ giả mạo (Nghị định 168/2025/NĐ-CP, Điều 68, 69)","会社の本店がある省の財政局・企業登録窓口:偽造書類による登録の取り消しを求める(政令168/2025 第68・69条)"],
+  ["Cơ quan thuế: gửi email cho cán bộ thuế ghi trong thông báo, báo bị mạo danh, đính kèm bằng chứng (làm được từ Nhật)","税務署:通知に書かれた担当者にメールで、なりすまし被害を伝えて証拠を添付(日本からできる)"],
+  ["Công an nơi cư trú: trình báo bị sử dụng trái phép thông tin cá nhân, giả mạo giấy tờ. Đây là bước quan trọng nhất: công an xác minh rồi báo cơ quan thuế gỡ thông báo cấm xuất cảnh","住所地の公安(警察):個人情報の不正使用・書類偽造として届け出る。いちばん大事:警察が確認して税務署に伝えると、出国禁止の通知が外される流れ"]
+ ],
+ far:[
+  ["Nhờ người nhà ở Việt Nam đi nộp đơn thay: cần giấy ủy quyền","ベトナムの家族に代わりに行ってもらう:委任状が必要"],
+  ["Xin Đại sứ quán xác nhận bằng văn bản rằng bạn đang ở nước ngoài và nhờ người nhà làm thay, rồi gửi về Việt Nam","大使館に「本人は海外にいて、家族に代理を頼む」という確認書類を出してもらい、ベトナムへ送る"],
+  ["Chứng thực giấy ủy quyền tại Đại sứ quán (Tokyo) hoặc Tổng lãnh sự quán (Osaka, Fukuoka); xem thủ tục và đặt lịch trên trang chính thức","委任状は大使館(東京)か総領事館(大阪・福岡)で認証。手続きと予約は公式サイトで確認"],
+  ["Nợ lớn hoặc đã bị cấm xuất cảnh: nên thuê luật sư ở Việt Nam","金額が大きい・出国禁止が出ている:ベトナムの弁護士に頼むのがおすすめ"]
+ ],
+ hard:[
+  ["Không gửi ảnh CCCD cho người lạ, môi giới việc làm, người “làm giấy tờ hộ” trên mạng","身分証の写真を知らない人・仕事のブローカー・ネットの「書類代行」に送らない"],
+  ["Khi phải đưa bản sao: viết chữ “Chỉ dùng cho…” đè lên (tạo ở dưới)","コピーを渡すときは「〇〇にだけ使用」と上から書く(下で作れます)"],
+  ["Nếu có VNeID: không cho ai biết mật khẩu và mã OTP, kể cả người nhà. Từ 7/2026, lập công ty online phải xác thực bằng VNeID","VNeIDがある人:パスワードとOTPは家族にも教えない。2026年7月から、オンラインの会社設立にはVNeID認証が必要"],
+  ["Không cắt hoặc cho người khác số điện thoại Việt Nam đã đăng ký VNeID (thông báo gửi về số này)","VNeIDに登録したベトナムの電話番号を解約しない・人に渡さない(通知はこの番号に届く)"],
+  ["Mất CCCD: báo mất và làm lại ngay","身分証をなくしたら、すぐ届け出て再発行"]
+ ],
+ watch:[
+  ["Mỗi 3 tháng làm lại Bước 1 và Bước 2 (ghi vào lịch điện thoại)","3か月に1回、ステップ1と2をくり返す(スマホのカレンダーに登録)"],
+  ["Trước khi về nước 2 tháng và 1 tháng: kiểm tra lại","帰国の2か月前と1か月前にも確認"],
+  ["Lưu 2 trang tra cứu của Cục Thuế vào màn hình chính điện thoại","税務総局の2つの検索ページをスマホのホーム画面に追加しておく"],
+  ["Dặn người nhà: có giấy tờ của thuế hoặc công an gửi tên mình thì chụp gửi ngay","家族に「税務署や警察から自分あての書類が来たらすぐ写真を送って」と頼む"]
+ ]
+};
+const menu=[
+ ["company","1","Kiểm tra công ty lạ","知らない会社がないか調べる","Khoảng 3 phút","約3分"],
+ ["tax","2","Kiểm tra nợ thuế, cấm xuất cảnh","税金の滞納・出国禁止を調べる","Khoảng 5 phút","約5分"],
+ ["found","!","Nếu phát hiện có vấn đề","見つかったときにやること","Bằng chứng, đơn, nơi nộp","証拠・申立書・届け先"],
+ ["protect","✓","Phòng tránh","予防する","Danh sách việc cần làm","やることリスト"]
+];
+let S={};try{S=JSON.parse(localStorage.getItem("mc")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("mc",JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bi=(v,j)=>`<span lang="vi">${v}</span><span lang="ja">${j}</span>`;
+S.ck=S.ck||{};
+function setLang(l){document.body.className=l;document.documentElement.lang=l;document.getElementById("l-vi").setAttribute("aria-pressed",l==="vi");document.getElementById("l-ja").setAttribute("aria-pressed",l==="ja");S.lang=l;save()}
+function renderMenu(){
+ document.getElementById("menu").innerHTML=menu.map(m=>`<a href="#${m[0]}" class="${S.done&&S.done[m[0]]?"done":""}"><i>${S.done&&S.done[m[0]]?"✓":m[1]}</i><div><b>${bi(m[2],m[3])}</b><span>${bi(m[4],m[5])}</span></div></a>`).join("");
+}
+function renderLists(){
+ document.querySelectorAll("[data-list]").forEach(ul=>{
+  const k=ul.dataset.list;
+  ul.innerHTML=L[k].map((t,i)=>{const id=k+i;return `<li><label for="c-${id}"><input type="checkbox" id="c-${id}" data-id="${id}" ${S.ck[id]?"checked":""}><span>${bi(t[0],t[1])}</span></label></li>`}).join("");
+ });
+ prog();
+}
+function prog(){
+ [["f",["ev","rep","far"]],["p",["hard","watch"]]].forEach(([p,ks])=>{
+  let n=0,d=0;ks.forEach(k=>L[k].forEach((_,i)=>{n++;if(S.ck[k+i])d++}));
+  document.getElementById(p+"-bar").style.width=(d/n*100)+"%";
+  document.getElementById(p+"-cnt").innerHTML=bi(`Đã làm ${d}/${n}`,`${n}件中 ${d}件 完了`);
+ });
+}
+function nextDate(){
+ const d=new Date();d.setMonth(d.getMonth()+3);
+ const vi=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`,ja=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+ document.getElementById("next-date").innerHTML=bi(vi,ja);
+ document.getElementById("next-date2").innerHTML=bi(vi,ja);
+}
+function show(){
+ let h=location.hash.slice(1);if(!document.getElementById(h)||h==="")h="home";
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===h));
+ if(h==="home")renderMenu();
+ document.getElementById("ban-warn").style.display=S.ban===false?"none":"";
+ window.scrollTo(0,0);
+}
+function wmark(){
+ const f=document.getElementById("w-for").value.trim()||"…",t=document.getElementById("w-to").value.trim()||"…";
+ const dt=new Date(),ds=`${dt.getDate()}/${dt.getMonth()+1}/${dt.getFullYear()}`;
+ document.getElementById("w-out").textContent=`CHỈ DÙNG ĐỂ ${f.toUpperCase()} – GỬI ${t.toUpperCase()} – NGÀY ${ds}. KHÔNG DÙNG VÀO VIỆC KHÁC.`;
+}
+const letter=`CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập – Tự do – Hạnh phúc
+
+ĐƠN ĐỀ NGHỊ
+(V/v: Bị sử dụng trái phép thông tin cá nhân để đăng ký doanh nghiệp)
+
+Kính gửi: [Phòng Đăng ký kinh doanh – Sở Tài chính tỉnh/thành phố ... / Cơ quan thuế ... / Công an ...]
+
+Tôi tên là: [Họ và tên]
+Ngày sinh: [...]
+Số CCCD: [...]   Số CMND cũ (nếu có): [...]   Số hộ chiếu: [...]
+Nơi ở hiện nay: [Địa chỉ tại Nhật Bản]
+Điện thoại / Email: [...]
+
+Tôi phát hiện thông tin cá nhân của tôi bị sử dụng để đăng ký doanh nghiệp sau:
+- Tên doanh nghiệp: [...]
+- Mã số doanh nghiệp / mã số thuế: [...]
+- Địa chỉ trụ sở: [...]
+- Ngày thành lập: [...]
+- Tôi được ghi là: [người đại diện theo pháp luật / thành viên / cổ đông]
+
+Tôi xin cam đoan: tôi không thành lập, không góp vốn, không quản lý và không ủy quyền cho bất kỳ ai thành lập doanh nghiệp trên. Vào ngày thành lập, tôi đang sinh sống và làm việc tại Nhật Bản (có bằng chứng kèm theo).
+
+Tôi đề nghị:
+1. Xác minh việc giả mạo hồ sơ đăng ký doanh nghiệp;
+2. Thu hồi giấy chứng nhận đăng ký doanh nghiệp / xóa tên tôi khỏi thông tin doanh nghiệp;
+3. Không áp dụng nghĩa vụ thuế và biện pháp tạm hoãn xuất cảnh đối với tôi liên quan đến doanh nghiệp trên.
+
+Tài liệu kèm theo:
+- Ảnh chụp thông tin doanh nghiệp, thông báo thuế
+- Bản sao hộ chiếu (trang dấu xuất nhập cảnh), thẻ cư trú tại Nhật
+- Giấy xác nhận làm việc tại Nhật
+- [Khác]
+
+[Nơi viết], ngày ... tháng ... năm ...
+Người làm đơn
+(Ký, ghi rõ họ tên)`;
+async function copy(txt,btn){
+ try{await navigator.clipboard.writeText(txt);const o=btn.innerHTML;btn.innerHTML=bi("Đã sao chép ✓","コピーしました ✓");setTimeout(()=>btn.innerHTML=o,1800)}
+ catch(e){btn.innerHTML=bi("Hãy chọn chữ và sao chép tay","文字を長押ししてコピーしてください")}
+}
+document.getElementById("letter").value=letter;
+document.getElementById("fam").value=`Nhờ anh/chị/em kiểm tra giúp xem số CCCD của mình có bị người khác dùng để lập công ty không nhé.
+
+1. Vào trang: https://dangkykinhdoanh.gov.vn/
+2. Ở ô tìm kiếm góc trên bên phải, nhập số CCCD của mình (mình gửi riêng), bấm tìm. Rồi tìm thêm bằng số CMND cũ.
+3. Nếu có công ty hiện ra, chụp màn hình gửi mình (tên công ty, mã số thuế, địa chỉ, ngày thành lập).
+4. Đừng gọi điện cho công ty đó.
+
+Cảm ơn nhiều!`;
+document.getElementById("copy-fam").onclick=e=>copy(document.getElementById("fam").value,e.currentTarget);
+document.getElementById("l-vi").onclick=()=>setLang("vi");
+document.getElementById("l-ja").onclick=()=>setLang("ja");
+document.getElementById("home-btn").onclick=()=>{location.hash="home"};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+document.querySelectorAll("[data-res]").forEach(b=>b.onclick=()=>{
+ const k=b.dataset.res,v=b.dataset.v;S.done=S.done||{};S.done[k]=1;
+ if(k==="company"){S.co=v==="yes";location.hash="tax"}
+ else{S.ban=v==="yes";location.hash=(v==="yes"||S.co)?"found":"clean"}
+ save();
+});
+document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.id){S.ck[e.target.dataset.id]=e.target.checked;save();prog()}});
+document.getElementById("w-for").oninput=wmark;document.getElementById("w-to").oninput=wmark;
+document.getElementById("copy-w").onclick=e=>copy(document.getElementById("w-out").textContent,e.currentTarget);
+document.getElementById("copy-letter").onclick=e=>copy(document.getElementById("letter").value,e.currentTarget);
+window.addEventListener("hashchange",show);
+setLang(S.lang==="ja"?"ja":"vi");renderLists();nextDate();wmark();show();
+}
+</script>
+</body>
+</html>
