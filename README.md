@@ -7,4 +7,4 @@
 
 Provided free by RigVant.
 
-作者：久保田浩二（Koji.Kubota）
+作者：久保田浩司（Koji.Kubota）
